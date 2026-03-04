@@ -1,0 +1,18 @@
+from sklearn.datasets import load_wine
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import Pipeline
+data = load_wine()
+X = data.data
+y = data.target
+pipeline = Pipeline([
+    ("scaler", StandardScaler()),
+    ("model", LogisticRegression(max_iter=1000))
+])
+accuracy = cross_val_score(pipeline, X, y, cv=5, scoring="accuracy")
+f1 = cross_val_score(pipeline, X, y, cv=5, scoring="f1_weighted")
+precision = cross_val_score(pipeline, X, y, cv=5, scoring="precision_weighted")
+print("Mean Accuracy:", accuracy.mean())
+print("Mean F1 Score:", f1.mean())
+print("Mean Precision:", precision.mean())

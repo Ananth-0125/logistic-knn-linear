@@ -1,0 +1,28 @@
+import numpy as np
+from sklearn.datasets import load_breast_cancer
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.model_selection import cross_val_score, StratifiedKFold
+from sklearn.pipeline import Pipeline
+data = load_breast_cancer()
+X = data.data
+y = data.target
+pipeline = Pipeline([
+    ("scaler", StandardScaler()),
+    ("model", KNeighborsClassifier(n_neighbors=5))
+])
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+accuracy = cross_val_score(pipeline, X, y, cv=cv, scoring="accuracy")
+f1 = cross_val_score(pipeline, X, y, cv=cv, scoring="f1_weighted")
+precision = cross_val_score(pipeline, X, y, cv=cv, scoring="precision_weighted")
+for i in range(2):
+    print("Fold", i+1)
+    print("Accuracy:", accuracy[i])
+    print("F1 Score:", f1[i])
+    print("Precision:", precision[i])
+print("Mean Accuracy:", accuracy.mean())
+print("Mean F1 Score:", f1.mean())
+print("Mean Precision:", precision.mean())
+print("Std Accuracy:", accuracy.std())
+print("Std F1 Score:", f1.std())
+print("Std Precision:", precision.std())
